@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Tadilat bütçesi</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1330);--ink:light-dark(#141a36,#eef1ff);--soft:light-dark(#555c7a,#aeb6da);--line:light-dark(#d9dcea,#2c3562);--blue:#1f3fb5;--yel:#ffcb3d;--red:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:8px;padding:0 14px;cursor:pointer;font-weight:600;background:none}
+input,textarea{border:1px solid transparent;border-radius:8px;background:none;padding:9px 8px;width:100%}
+:focus-visible{outline:3px solid light-dark(#1f3fb5,#ffcb3d);outline-offset:1px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+body>header{background:var(--blue);color:#fff}
+body>header>div{padding:10px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 24px;align-items:center;line-height:1.25}
+h1{font-size:15px;font-weight:600}
+#genel{font-size:clamp(28px,5vw,36px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+#ozet{font-size:14px}
+#suz>div{position:relative}
+#ara{background:#fff;color:#141a36;padding-right:42px;min-height:36px;padding-block:5px}
+#ara::placeholder{color:#555c7a}
+#arasil{position:absolute;right:0;top:0;width:40px;min-height:36px;padding:0;font-size:24px;line-height:1;color:#141a36}
+#arason{font-size:14px;padding-top:4px}#arason:empty{display:none}
+#kopya{background:#fff;color:#1f3fb5;min-height:36px;font-size:14px;padding:0 12px}
+#odeme{display:grid;grid-template-columns:auto auto;gap:4px 24px}
+#odeme span{display:block;font-size:14px}
+#odeme b{font-size:18px;font-variant-numeric:tabular-nums}
+#cubuk{grid-column:1/-1;height:6px;border-radius:3px;background:#4a66cf;overflow:hidden}
+#cubuk i{display:block;height:100%;width:0;background:#ffcb3d}
+@media(max-width:960px){body>header>div{grid-template-columns:minmax(0,1fr) auto auto}#suz{grid-area:2/1/3/4}}
+@media(max-width:620px){body>header>div{grid-template-columns:minmax(0,1fr) auto}#suz{grid-area:3/1/4/3}#odeme{grid-area:2/1/3/3}#odeme p{display:flex;gap:8px;align-items:baseline}}
+body>header :focus-visible{outline-color:#ffcb3d}
+#durum{padding:12px 8px 0}
+#durum:empty{display:none}
+</style>
+<header><div><div><h1>Tadilat bütçesi</h1><p id="genel" aria-live="polite">…</p><p id="ozet"></p></div>
+<div id="suz"><div><input id="ara" type="text" aria-label="Kalemleri filtrele" placeholder="Filtrele: mesut, fayans…" autocomplete="off" enterkeyhint="search"><button id="arasil" aria-label="Filtreyi temizle" title="Filtreyi temizle" hidden>×</button></div><p id="arason" role="status"></p></div>
+<div id="odeme"><p><span>Ödenen</span><b id="odenen">…</b></p><p><span>Kalan</span><b id="kalan">…</b></p><div id="cubuk"><i></i></div></div>
+<button id="kopya">Listeyi kopyala</button></div></header>
+<p id="durum" role="status">Kalemler yükleniyor…</p>
+<script src="yerel.js"></script>
+<style>
+main{padding:10px 8px 90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px;align-items:start}
+.bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;padding:12px 14px;border-radius:10px;background:var(--blue);color:#fff}
+#i .bas{background:var(--yel);color:#141a36}
+h2,.bas b{font-size:21px;font-weight:800}
+.ek{display:grid;grid-template-columns:minmax(0,1fr) 96px 46px;gap:8px;padding:12px 0;border-bottom:2px solid var(--ink)}
+.ek input{border-color:var(--line)}
+.ek button{padding:0;display:grid;place-items:center;background:var(--blue);color:#fff}
+#i .ek button{background:var(--yel);color:#141a36}
+.ek svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.hata{grid-column:1/-1;color:var(--red);font-size:14px}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line);padding:1px 0;line-height:1.3}
+.sat{display:grid;grid-template-columns:32px minmax(0,1fr) auto 92px 24px 24px 32px;column-gap:6px;align-items:start}
+.sat>*{grid-row:1}.sat .tutar{grid-column:4}.sat .ode{grid-column:5}.sat .duzac{grid-column:6}.sat .ac{grid-column:7}
+.sat .defb{grid-column:3;position:relative;overflow:hidden;width:120px;height:28px;min-height:0;margin-top:2px;border:1px solid var(--soft);border-radius:5px;background:#d9d4c6}
+.defb .dk{position:absolute;top:50%;container-type:inline-size}.dk img{display:block;width:100%}
+.dk .duz2,#dres .duz2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.duz2 path{fill:none;stroke:#e1062c;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}#dres .duz2 path{stroke-width:3.5;opacity:1}
+.yeni{position:absolute;transform:translateY(-54%) rotate(-2deg);color:#d00026;font:700 5.7cqw/1 Caveat,'Segoe Print',cursive;white-space:nowrap;pointer-events:none}
+#defter{width:min(760px,calc(100vw - 16px));max-height:calc(100dvh - 16px);padding:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);overflow:hidden}
+#defter[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#defter::backdrop{background:#000b}
+#defter header{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;padding:8px 6px 8px 14px;line-height:1.3}
+#defter h2{font-size:17px}#defter header p{font-size:14px}
+#defter header button{padding:0;font-size:26px;line-height:1}
+#dsar{overflow:auto}#dres{position:relative;container-type:inline-size}#dres img{display:block;width:100%}
+#dres svg{position:absolute;inset:0;width:100%;height:100%}
+#dres path{fill:none;stroke:#e1062c;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#dres path+path{stroke-width:2;opacity:.75}
+section{container-type:inline-size}
+@container(max-width:460px){.sat{grid-template-columns:30px minmax(0,1fr) 0 82px 24px 24px 26px;column-gap:3px}.sat .defb{grid-row:2;grid-column:2/8;width:150px;height:32px;margin:0 0 4px 4px}.sat .ad,.sat .renk,.sat .tutar{padding-inline:4px}}
+.alt:has(.not[hidden]){display:none}
+.sat label{height:32px;display:grid;place-items:center}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#1f3fb5}
+.sat textarea{resize:none;field-sizing:content;min-height:32px;display:block;overflow:hidden}
+.sat .ad,.sat .renk,.sat .tutar{padding-block:5px;line-height:20px}
+/* Yazı alanı kısmen renklendirilemediği için renkli metin saydam yazı alanının arkasında durur */
+.adk{display:grid}.adk>*{grid-area:1/1}
+.renk{border:1px solid transparent;padding-inline:8px;min-height:32px;white-space:pre-wrap;overflow-wrap:break-word}
+.adk .ad{color:transparent;caret-color:var(--ink);height:100%;overflow-wrap:break-word}
+.renk span{color:light-dark(#c2186b,#ff7ac0)}
+.sat input:hover,.sat textarea:hover{border-color:var(--line)}
+.sat button{min-height:32px;padding:0;font-size:22px;line-height:1}
+.alt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:0 8px 4px 40px}
+.not{font-size:14px;color:var(--soft)}
+.ode{border:1px solid var(--soft)}
+.ode[aria-pressed=true]{background:#14754a;border-color:#14754a;color:#fff}
+.kal{font-size:14px;color:var(--soft);padding:8px 14px 0;text-align:right}
+.kapali .renk,.kapali .tutar{text-decoration:line-through;opacity:.6}
+.muk{color-scheme:dark;background:#1a2350;color:#ffd84a;border-radius:8px;margin-block:1px}
+.muk .not,.muk .arac button:not(.sil){color:#ffd84a}
+.arac{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px 32px}
+.arac button{border:1px solid var(--line);font-size:14px;padding:0 10px}
+.arac .sil{color:var(--red)}
+.ind{display:grid;grid-template-columns:32px minmax(0,1fr) auto;column-gap:4px;align-items:center;padding:6px 0;line-height:1.25}
+.adim{display:grid;grid-template-columns:36px 84px 36px;gap:4px}
+.adim button,.adim input{height:36px;min-height:36px;padding-block:0}
+.adim button{padding:0;font-size:22px;line-height:1;background:var(--yel);color:#141a36}
+#m .adim button{background:var(--blue);color:#fff}
+.adim button:disabled{opacity:.4;cursor:default}
+.ind label{min-height:44px;display:grid;place-items:center}
+.ind input.num{border-color:var(--line)}
+.bos{padding:16px 8px;color:var(--soft)}
+#geri{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:#141a36;color:#fff;border:1px solid #4a558c;border-radius:10px;padding:6px 6px 6px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#geri button{color:#ffcb3d}
+.duzac{border:1px solid var(--soft)}
+.ode,.duzac{position:relative;width:24px;height:24px;min-height:0!important;margin-top:4px;border-radius:6px;padding:0;display:grid;place-items:center}
+.ode::after,.duzac::after{content:'';position:absolute;inset:-5px -3px}
+.sat svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ode .tik,.ode[aria-pressed=true] .para{display:none}.ode[aria-pressed=true] .tik{display:block;stroke-width:3}
+.muk .duzac{border-color:#ffd84a}
+.duzen>:not(.duz){display:none!important}
+.duz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 8px;padding:12px 10px}
+.duz label{font-size:14px;font-weight:600}.duz .tam{grid-column:1/-1}
+.duz input,.duz textarea,.duz select{display:block;width:100%;min-height:44px;margin-top:3px;font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:9px 8px}
+.duz textarea{resize:vertical;field-sizing:content}
+.duz button{border:1px solid var(--soft)}.duz [type=submit]{background:#1f3fb5;border-color:#1f3fb5;color:#fff}
+.esl{display:grid;gap:3px;padding:0 8px 5px 40px}
+.esl button{min-height:28px;text-align:left;font-size:14px;line-height:1.3;padding:3px 10px;border:1px dashed #ffd84a}
+.hedef:not(.muk){outline:2px dashed var(--ok);outline-offset:-2px;border-radius:8px}
+.parla{animation:parla 1.2s}@keyframes parla{40%{background:#ffd84a}}
+.arac select{font:inherit;font-size:14px;color:inherit;background:var(--bg);min-height:44px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:0 8px}
+main{position:relative;--ok:light-dark(#b87900,#ffd84a)}
+main.okvar{column-gap:46px}
+#oklar{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#oklar path{fill:none;stroke:var(--ok);stroke-width:2.5}#oklar marker path{fill:var(--ok);stroke:none}
+@media(max-width:620px){main{grid-template-columns:minmax(0,1fr)}main.okvar{padding-left:26px}}
+</style>
+<main>
+<section id="m"><div class="bas"><h2>Malzeme</h2><b class="top num"></b></div><p class="kal"></p>
+<form class="ek"><input id="m-ad" class="yad" aria-label="Yeni malzeme" placeholder="Yeni malzeme" maxlength="200"><input id="m-tutar" class="ytutar num" aria-label="Malzeme tutarı (TL)" placeholder="Tutar" inputmode="decimal"><button aria-label="Malzeme ekle" title="Malzeme ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><p class="hata" role="alert" hidden></p></form>
+<ul></ul><div class="ind"><label><input type="checkbox" id="m-iacik" class="iacik" aria-label="Malzeme indirimini düş"></label><span>Malzeme indirimini düş</span><div class="adim"><button class="iaz" aria-label="Malzeme indirimini 5.000 TL azalt" title="5.000 TL azalt">−</button><input id="m-itutar" class="itutar num" inputmode="decimal" aria-label="Malzeme indirimi tutarı (TL)"><button class="icok" aria-label="Malzeme indirimini 5.000 TL artır" title="5.000 TL artır">+</button></div></div>
+</section>
+<section id="i"><div class="bas"><h2>İşçilik</h2><b class="top num"></b></div><p class="kal"></p>
+<form class="ek"><input id="i-ad" class="yad" aria-label="Yeni işçilik" placeholder="Yeni işçilik" maxlength="200"><input id="i-tutar" class="ytutar num" aria-label="İşçilik tutarı (TL)" placeholder="Tutar" inputmode="decimal"><button aria-label="İşçilik ekle" title="İşçilik ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><p class="hata" role="alert" hidden></p></form>
+<ul></ul>
+<div class="ind"><label><input type="checkbox" id="i-iacik" class="iacik" aria-label="Usta indirimini düş"></label><span>Usta indirimini düş</span><div class="adim"><button class="iaz" aria-label="Usta indirimini 5.000 TL azalt" title="5.000 TL azalt">−</button><input id="i-itutar" class="itutar num" inputmode="decimal" aria-label="Usta indirimi tutarı (TL)"><button class="icok" aria-label="Usta indirimini 5.000 TL artır" title="5.000 TL artır">+</button></div></div>
+</section>
+<section id="pay">
+<style>
+#pay{grid-column:1/-1;margin-top:10px}
+#pay .ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px;align-items:start}
+#pay .ozetk{background:var(--blue);color:#fff;border-radius:10px;padding:10px 14px}
+#pay h2{font-size:18px}
+#payb{font-size:clamp(28px,4vw,34px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+#payk{margin-bottom:4px}
+#kt input{display:block;background:#fff;color:#141a36;height:26px;padding:0 8px;border-radius:5px;font-size:15px}
+#pay input.num{padding-right:8px}#pay #kt td{vertical-align:middle;padding-block:2px}#pay #kt th{padding-block:2px}
+#pay .ozetk :focus-visible{outline-color:#ffcb3d}
+#pay table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.3}
+#pay th{text-align:left;font-weight:600;font-size:14px}
+#pay td,#pay th{padding:3px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#pay td.num:last-child,#pay th.num:last-child{padding-right:8px}
+#pay .ozetk td,#pay .ozetk th{padding-inline:0 8px;border-color:#4a66cf}
+#pay .num{text-align:right;white-space:nowrap;padding-right:0}
+#pay tfoot td,#pay .son td{font-weight:800;border-bottom:0}
+#paynot{font-size:14px;padding-top:6px}#paynot:empty{display:none}
+/* Başlık, tutar kutuları ve borçlar aynı sütunlara oturur */
+#pay #kt{table-layout:fixed}#kt th:nth-child(2),#kt th:nth-child(3){width:96px}
+#pay #kt th:nth-child(2){padding-right:17px}#pay #kt td:nth-child(2),#pay #kt th:nth-child(3),#pay #kt td.kk{padding-right:8px}
+#pay #kt td.kk,#pay #kt th:nth-child(3){padding-left:0}#pay #kt td.kk{white-space:normal}
+#pay .odb{display:flex;justify-content:space-between;background:#14754a;color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:4px}
+@container(max-width:680px){#pay .ic{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="ic">
+<div class="ozetk"><h2>Daha toplanacak</h2><p id="payb" aria-live="polite">…</p><p id="payk"></p>
+<table id="kt"><thead><tr><th>Kişi</th><th class="num">Verdiği</th><th class="num">Kalan borcu</th></tr></thead><tbody></tbody></table>
+<table><tbody id="paytab"></tbody></table><p id="paynot"></p></div>
+<div><div class="odb"><h2>Ödenenler</h2><b id="odt" class="num"></b></div>
+<table><thead><tr><th>Kalem</th><th>Türü</th><th class="num">Tutar</th></tr></thead><tbody id="odl"></tbody></table></div>
+</div></section>
+<svg id="oklar" aria-hidden="true"><defs><marker id="uc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><g></g></svg>
+</main>
+<style>#yedek{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 8px 90px;font-size:14px;color:var(--soft)}#yedek button{border:1px solid var(--soft);color:var(--ink)}main{padding-bottom:20px!important}</style>
+<footer id="yedek" hidden><button id="yedekal">Yedek al</button><button id="yedekyukle">Yedek yükle</button><input id="yedekdosya" type="file" accept=".json,application/json" hidden><span>Kayıtlar yalnızca bu tarayıcıda durur.</span><b id="yedekdurum" role="status"></b></footer>
+<dialog id="defter" aria-labelledby="dad"><header><div><h2 id="dad"></h2><p id="dtut"></p></div><button aria-label="Kapat" title="Kapat">×</button></header><div id="dsar"><div id="dres"><img alt="Mesut ustanın defter sayfası"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg></div></div></dialog>
+<div id="geri" hidden><span></span><button>Geri al</button></div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), tl=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2});
+// "15.000", "15000", "15 bin", "15,5 bin" -> sayı; boş -> null; geçersiz -> NaN
+const oku=s=>{s=s.toLowerCase().replace(/tl|₺|\s/g,'');if(!s)return null;
+ const bin=s.endsWith('bin');if(bin)s=s.slice(0,-3);
+ s=s.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');
+ return /^\d+(\.\d+)?$/.test(s)?Math.round(+s*(bin?1000:1)*100)/100:NaN};
+let db=null,hazir=false,items=[],silinen=null,zaman;
+const rows=new Map(),kuyruk=new Map();
+const mesaj=t=>{$('#durum').textContent=t||''};
+// Aynı belgeye yazmalar sırayla gider
+const yaz=(yol,is)=>{const p=(kuyruk.get(yol)||Promise.resolve()).then(is).then(()=>{mesaj('');return true},()=>{mesaj('Kaydedilemedi. Bağlantınızı ve düzenleme yetkinizi kontrol edip tekrar deneyin.');ciz(true);return false});kuyruk.set(yol,p);return p};
+const degis=(id,o)=>yaz('kalemler/'+id,()=>db.doc('kalemler/'+id).update(o));
+const sonSira=t=>Math.max(0,...items.filter(x=>x.tur===t).map(x=>+x.sira||0))+1;
+const tut=x=>typeof x.tutar==='number'&&isFinite(x.tutar)?x.tutar:null;
+const odenmis=(t,net)=>Math.min(net,items.filter(x=>x.tur===t&&x.dahil!==false&&x.odendi).reduce((a,x)=>a+(tut(x)||0),0));
+const topla=t=>items.filter(x=>x.tur===t&&x.dahil!==false).reduce((a,x)=>a+(tut(x)||0),0);
+
+const liste=x=>Array.isArray(x.eslesen)?x.eslesen:[];
+// Büyük/küçük harf, boşluk ve noktalama farkı yok sayılır; hesap dışı kalemler karşılaştırılmaz
+const anahtar=x=>String(x.ad??'').toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]/gu,'');
+// "(ahmet usta)" gibi, parantez içinde usta ile biten adlar pembe
+function boya(li){const v=$('.ad',li).value,d=$('.renk',li);if(d.dataset.v===v)return;d.dataset.v=v;
+ d.replaceChildren(...v.split(/(\([^()]*usta\s*\))/i).map((t,k)=>{if(!(k%2))return t;const e=document.createElement('span');e.textContent=t;return e}))}
+function geriGoster(yol,veri){silinen={yol,veri};$('#geri span').textContent='“'+String(veri.ad).slice(0,40)+'” silindi';$('#geri').hidden=false;clearTimeout(zaman);zaman=setTimeout(()=>$('#geri').hidden=true,10000)}
+// Ustanın defterindeki satır: sayfa (1-2) ve fotoğrafın yüzdesi olarak kutu [x, y, en, boy]
+const defter=x=>{const d=x.defter;return d&&window.defterFoto(d.sayfa)&&(d.sayfa===1||d.sayfa===2)&&Array.isArray(d.kutu)&&d.kutu.length===4&&d.kutu.every(n=>typeof n==='number'&&n>=0&&n<=100)&&d.kutu[2]>0?d:null};
+// Fiyat defterden farklıysa eski tutarın üstü çizilir, yanına uygulamadaki tutar yazılır; fotoğrafın kendisi değişmez
+function duzeltme(x,d){const c=d.ciz,v=tut(x);if(!Array.isArray(c)||c.length!==3||!c.every(n=>typeof n==='number'&&isFinite(n))||v==null||v===d.tutar)return[];
+ const [X,Y,W]=c,N='http://www.w3.org/2000/svg',g=document.createElementNS(N,'svg'),p=document.createElementNS(N,'path'),y=document.createElement('span');
+ g.setAttribute('class','duz2');g.setAttribute('viewBox','0 0 100 100');g.setAttribute('preserveAspectRatio','none');
+ p.setAttribute('d',`M${X-1} ${Y+.5}Q${X+W*.5} ${Y-.4} ${X+W+1} ${Y-.4}M${X-.5} ${Y+1}Q${X+W*.6} ${Y+.5} ${X+W+.6} ${Y+.2}`);g.append(p);
+ y.className='yeni';y.textContent=v%1000?tl(v)+' TL':tl(v/1000)+' bin TL';y.style.left=X+W+2+'%';y.style.top=Y+'%';return[g,y]}
+function kucuk(li,x){const b=$('.defb',li),d=defter(x);b.hidden=!d;if(!d)return;const k=JSON.stringify([d,tut(x)]);
+ b.setAttribute('aria-label',x.ad+': defterdeki satırı göster');b.title='Defterdeki satırı göster';if(b.dataset.k===k)return;b.dataset.k=k;
+ const [X,Y,W,H]=d.kutu,i=new Image();i.alt='';i.src=window.defterFoto(d.sayfa);const w=document.createElement('span');w.className='dk';w.style.cssText=`width:${1e4/W}%;left:${-X/W*100}%;transform:translateY(-${Y+H/2}%)`;w.append(i,...duzeltme(x,d));b.replaceChildren(w)}
+function defterAc(x){const d=defter(x);if(!d)return;const D=$('#defter'),im=$('#dres img'),[X,Y,W,H]=d.kutu,R=X+W,B=Y+H;
+ $('#dad').textContent=x.ad;const dt=typeof d.tutar==='number'?d.tutar:null;
+ $('#dtut').textContent=dt==null?'':dt===tut(x)?'Defterde '+tl(dt)+' TL':'Defterde '+tl(dt)+' TL, uygulamada '+(tut(x)==null?'fiyat yok':tl(tut(x))+' TL')+(d.ciz&&tut(x)!=null?'. Yeni fiyat fotoğrafa sonradan eklendi.':'');
+ for(const e of document.querySelectorAll('#dres .duz2,#dres .yeni'))e.remove();$('#dres').append(...duzeltme(x,d));
+ // Elle çizilmiş gibi, hafif eğri iki geçiş
+ const [a,b]=document.querySelectorAll('#dres svg:not(.duz2) path');
+ a.setAttribute('d',`M${X+.6} ${Y+.2}Q${X+W*.5} ${Y-.5} ${R} ${Y+.1}Q${R+.6} ${Y+H*.5} ${R-.2} ${B}Q${X+W*.4} ${B+.5} ${X} ${B-.1}Q${X-.6} ${Y+H*.4} ${X+.3} ${Y-.5}`);
+ b.setAttribute('d',`M${X-.4} ${Y+.4}Q${X+W*.4} ${Y+.3} ${R+.7} ${Y-.2}Q${R} ${Y+H*.6} ${R+.4} ${B+.3}Q${X+W*.6} ${B-.2} ${X-.5} ${B+.3}Q${X+.3} ${Y+H*.5} ${X-.2} ${Y}`);
+ const ort=()=>{const s=$('#dsar');s.scrollTop=(Y+H/2)/100*im.clientHeight-s.clientHeight/2};
+ im.onload=ort;im.src=window.defterFoto(d.sayfa);if(!D.open)D.showModal();ort()}
+$('#defter header button').onclick=()=>$('#defter').close();
+$('#defter').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+function satir(id){
+ const li=document.createElement('li');
+ li.innerHTML='<div class="sat"><label><input type="checkbox" class="dahil" aria-label="Hesaba kat"></label><div class="adk"><div class="renk" aria-hidden="true"></div><textarea class="ad" rows="1" maxlength="200" aria-label="Kalem adı"></textarea></div><button class="defb" hidden></button><input class="tutar num" inputmode="decimal" placeholder="Fiyat yok" aria-label="Tutar (TL)"><button class="ode"><svg class="para" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg><svg class="tik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="duzac" aria-label="Düzenle" title="Düzenle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500"/></svg></button><button class="ac" aria-label="Seçenekler" aria-expanded="false">⋯</button></div><div class="alt"><p class="not" hidden></p></div><div class="esl" hidden></div><div class="arac" hidden><button class="tasi"></button><button class="isaret"></button><select class="sec" aria-label="Neyle mükerrer?"></select><button class="cift"></button><button class="sil">Sil</button></div><form class="duz" hidden><label class="tam">Kalem adı<textarea class="d-ad" rows="2" maxlength="200"></textarea></label><label>Tutar (TL)<input class="d-tutar num" inputmode="decimal" placeholder="Fiyat yok"></label><label>Türü<select class="d-tur"><option value="m">Malzeme</option><option value="i">İşçilik</option></select></label><label class="tam">Not<input class="d-not" maxlength="200" placeholder="İsteğe bağlı"></label><p class="hata" role="alert" hidden></p><button type="submit">Kaydet</button><button type="button" class="d-vaz">Vazgeç</button></form>';
+ const x=()=>items.find(y=>y.id===id), ad=$('.ad',li), tutar=$('.tutar',li);
+ $('.dahil',li).onchange=e=>degis(id,{dahil:e.target.checked});
+ ad.oninput=()=>boya(li);
+ ad.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ad.blur()}};
+ ad.onchange=()=>{const v=ad.value.trim();if(!v){ad.value=x().ad;boya(li);return}degis(id,{ad:v})};
+ tutar.onkeydown=e=>{if(e.key==='Enter')tutar.blur()};
+ tutar.onchange=()=>{const v=oku(tutar.value);if(Number.isNaN(v)){mesaj('Tutarı 15.000 veya 15 bin gibi yazın.');tutar.value=tut(x())==null?'':tl(tut(x()));return}tutar.value=v==null?'':tl(v);degis(id,{tutar:v})};
+ $('.ac',li).onclick=e=>{const a=$('.arac',li);a.hidden=!a.hidden;e.currentTarget.setAttribute('aria-expanded',!a.hidden)};
+ $('.defb',li).onclick=()=>defterAc(x());
+ $('.ode',li).onclick=()=>degis(id,{odendi:!x().odendi});
+ const F=$('.duz',li),kapat=()=>{F.hidden=true;li.classList.remove('duzen');$('.duzac',li).focus()};
+ $('.duzac',li).onclick=()=>{const v=x();duzAc(li,[v.ad,tut(v)==null?'':tl(tut(v)),v.tur,v.aciklama??'']);$('.d-ad',F).focus()};
+ $('.d-vaz',F).onclick=kapat;
+ F.onkeydown=e=>{if(e.key==='Escape')kapat();else if(e.key==='Enter'&&e.target.matches('textarea')){e.preventDefault();F.requestSubmit()}};
+ F.onsubmit=async e=>{e.preventDefault();const [a,b,t,n]=duzOku(F),v=oku(b),h=$('.hata',F),d=$('[type=submit]',F);
+  h.textContent=!a.trim()?'Kalemin adını yazın.':Number.isNaN(v)?'Tutarı 15.000 veya 15 bin gibi yazın.':'';h.hidden=!h.textContent;if(!h.hidden)return;
+  const o={ad:a.trim(),tutar:v,aciklama:n.trim()};if(t!==x().tur){o.tur=t;o.sira=sonSira(t)}
+  d.disabled=true;const tamam=await degis(id,o);d.disabled=false;
+  if(tamam)kapat();else{h.textContent='Kaydedilemedi, tekrar deneyin.';h.hidden=false}};
+ $('.tasi',li).onclick=()=>{const t=x().tur==='m'?'i':'m';degis(id,{tur:t,sira:sonSira(t)})};
+ $('.isaret',li).onclick=()=>degis(id,{karisik:!x().karisik});
+ $('.cift',li).onclick=()=>degis(id,x().mukerrer?{mukerrer:false,eslesen:[]}:{mukerrer:true});
+ $('.sec',li).onchange=e=>{const v=e.target.value,e0=liste(x());e.target.value='';if(!v)return;const y=e0.includes(v)?e0.filter(k=>k!==v):[...e0,v];degis(id,{eslesen:y,mukerrer:y.length>0})};
+ $('.sil',li).onclick=async()=>{const {id:_,...veri}=x();
+  if(await yaz('kalemler/'+id,()=>db.doc('kalemler/'+id).delete()))geriGoster('kalemler/'+id,veri)};
+ return li}
+
+const DA=['.d-ad','.d-tutar','.d-tur','.d-not'],duzOku=f=>DA.map(c=>$(c,f).value);
+function duzAc(li,v){const f=$('.duz',li);DA.forEach((c,k)=>$(c,f).value=v[k]);$('.hata',f).hidden=true;f.hidden=false;li.classList.add('duzen')}
+let taslak=[];
+const kisa=y=>{const a=String(y.ad??'');return a.length>45?a.slice(0,44)+'…':a};
+// Filtre: büyük/küçük harf ve Türkçe karakter farkı aranmaz, yazılan bütün kelimeler geçmeli
+const sade=t=>String(t??'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/\p{M}/gu,'');
+const uyar=x=>{const m=sade(x.ad)+' '+sade(x.aciklama);return sade($('#ara').value).split(/\s+/).every(k=>m.includes(k))};
+function suz(){
+ const q=$('#ara').value.trim(),u=items.filter(uyar);$('#arasil').hidden=!$('#ara').value;
+ for(const x of items){const li=rows.get(x.id);if(li)li.hidden=!!q&&!uyar(x)&&!li.classList.contains('duzen')}
+ for(const t of['m','i']){const ul=$('#'+t+' ul');$('.yok',ul)?.remove();
+  if(q&&items.some(x=>x.tur===t)&&!u.some(x=>x.tur===t)){const b=document.createElement('li');b.className='bos yok';b.textContent='Filtreye uyan kalem yok.';ul.append(b)}}
+ let a=0,o=0,ib=0;for(const t of['m','i']){const g=gorunen(t);ib+=g.ind;a+=g.top;o+=g.ode;
+  $('#'+t+' .top').textContent=tl(g.top)+' TL';$('#'+t+' .kal').textContent='Ödenen '+tl(g.ode)+' · Kalan '+tl(g.top-g.ode)+' TL'}
+ for(const t in IND)$('#'+t+' .ind').hidden=!!q&&!u.some(x=>x.tur===t);
+ $('#arason').textContent=q?u.length+' kalem · Toplam '+tl(a)+' TL · Ödenen '+tl(o)+' · Kalan '+tl(a-o)+' TL'+(ib?' · '+tl(ib)+' TL indirim düşüldü':''):'';
+ okCiz()}
+// Ekranda görünen (filtre varsa süzülmüş) kalemlerin toplamı; işaretli indirimler filtre açıkken de düşülür
+const IND={m:{ad:'Malzeme indirimi',yol:'ayar/indirimMalzeme'},i:{ad:'Usta indirimi',yol:'ayar/indirim'}};
+for(const t in IND)Object.assign(IND[t],{v:{acik:false,tutar:0},kayit:null,bekle:false,say:0});
+const dus=t=>IND[t].v.acik?+IND[t].v.tutar||0:0;
+function gorunen(t){const q=$('#ara').value.trim(),l=items.filter(x=>x.tur===t&&x.dahil!==false&&(!q||uyar(x))).sort((a,b)=>a.sira-b.sira);
+ const T=k=>k.reduce((a,x)=>a+(tut(x)||0),0),ind_=q?Math.min(dus(t),T(l)):dus(t),top=T(l)-ind_;
+ return{l,ind:ind_,top,ode:Math.min(top,T(l.filter(x=>x.odendi)))}}
+// Kişi başı hesap filtreden etkilenmez, her zaman bütün bütçeye bakar
+let kisiler=[];const krow=new Map();
+const sayi=v=>typeof v==='number'&&isFinite(v)?v:0;
+const kdegis=(id,o)=>yaz('katki/'+id,()=>db.doc('katki/'+id).update(o));
+function kisiSatir(id){
+ const e=document.createElement('tr');e.innerHTML='<td><input class="ka" maxlength="60" aria-label="Kişi adı"></td><td><input class="kv num" inputmode="decimal" aria-label="Verdiği tutar (TL)" title="Üstüne eklemek için +50 bin yazın"></td><td class="num kk"></td>';
+ const x=()=>kisiler.find(y=>y.id===id),a=$('.ka',e),v=$('.kv',e);
+ for(const y of[a,v])y.onkeydown=z=>{if(z.key==='Enter')y.blur()};
+ a.onchange=()=>{const t=a.value.trim();if(t)kdegis(id,{ad:t});else a.value=x().ad};
+ v.onchange=()=>{const t=v.value.trim(),art=t.startsWith('+'),n=oku(art?t.slice(1):t);
+  if(Number.isNaN(n)){mesaj('Tutarı 100.000, 100 bin ya da +50 bin gibi yazın.');v.value=tl(sayi(x().verilen));return}
+  const y=(art?sayi(x().verilen):0)+(n||0);v.value=tl(y);kdegis(id,{verilen:y})};
+ return e}
+function payCiz(top,od){
+ const n=kisiler.length,ver=kisiler.reduce((a,x)=>a+sayi(x.verilen),0),kal=Math.max(0,top-ver),pay=n?top/n:0,
+  hucre=(t,c)=>{const e=document.createElement('td');e.textContent=t;if(c)e.className=c;return e},
+  sat=(l,c)=>{const e=document.createElement('tr');if(c)e.className=c;e.append(...l);return e},
+  borc=x=>{const f=pay-sayi(x.verilen);return f>=0?tl(Math.ceil(f-1e-6))+' TL':tl(Math.floor(-f+1e-6))+' TL fazla verdi'};
+ $('#payb').textContent=tl(kal)+' TL';
+ $('#payk').textContent=n?n+' kişi, kişi başı pay '+tl(Math.round(pay))+' TL':'Parayı paylaşan kişi kaydı yok.';
+ for(const [id,e] of krow)if(!kisiler.some(x=>x.id===id)){e.remove();krow.delete(id)}
+ const tb=$('#kt tbody');[...kisiler].sort((a,b)=>sayi(a.sira)-sayi(b.sira)).forEach((x,k)=>{let e=krow.get(x.id);if(!e)krow.set(x.id,e=kisiSatir(x.id));
+  if(tb.children[k]!==e)tb.insertBefore(e,tb.children[k]||null);koy($('.ka',e),String(x.ad??''));koy($('.kv',e),tl(sayi(x.verilen)));$('.kk',e).textContent=borc(x)});
+ $('#paytab').replaceChildren(...[['Tüm bütçe',top],['Toplanan para',ver],['Ödenen kalemler',od],[ver>=od?'Elde kalan para':'Toplanandan fazla ödenen',Math.abs(ver-od)]].map(([a,v])=>sat([hucre(a),hucre(tl(v)+' TL','num')])));
+ const yok=items.filter(x=>x.dahil!==false&&!x.odendi&&tut(x)==null).length;
+ $('#paynot').textContent=yok?'Fiyatı girilmemiş '+yok+' kalem bu hesaba dahil değil.':'';
+ const l=items.filter(x=>x.dahil!==false&&x.odendi).sort((a,b)=>(a.tur===b.tur?0:a.tur==='m'?-1:1)||(a.sira||0)-(b.sira||0));
+ $('#odt').textContent=tl(l.reduce((a,x)=>a+(tut(x)||0),0))+' TL';
+ if(l.length)$('#odl').replaceChildren(...l.map(x=>sat([hucre(String(x.ad??'')),hucre(x.tur==='m'?'Malzeme':'İşçilik'),hucre(tut(x)==null?'Fiyat yok':tl(tut(x)),'num')])));
+ else{const h=hucre('Henüz ödenen kalem yok. Listede banknot ikonuna basınca kalem burada görünür.');h.colSpan=3;$('#odl').replaceChildren(sat([h]))}}
+const temizle=()=>{$('#ara').value='';suz()};
+function eslesenler(li,g){const e=$('.esl',li),k=JSON.stringify(g.map(y=>[y.id,y.ad,y.tutar]));if(e.dataset.k===k)return;e.dataset.k=k;e.hidden=!g.length;
+ e.replaceChildren(...g.map(y=>{const b=document.createElement('button');b.textContent='→ '+kisa(y)+(tut(y)==null?'':' · '+tl(tut(y))+' TL');
+  b.onclick=()=>{const h=rows.get(y.id);if(!h)return;if(h.hidden)temizle();h.scrollIntoView({block:'center'});h.classList.remove('parla');void h.offsetWidth;h.classList.add('parla')};return b}))}
+function secenek(li,x){const s=$('.sec',li),o=items.filter(y=>y.id!==x.id).sort((a,b)=>(a.tur===b.tur?0:a.tur==='m'?-1:1)||(a.sira||0)-(b.sira||0)).map(y=>[y.id,(liste(x).includes(y.id)?'✓ ':'')+kisa(y)]),k=JSON.stringify(o);
+ if(s.dataset.k===k)return;s.dataset.k=k;s.replaceChildren(new Option('Neyle mükerrer? Seçin',''),...o.map(([v,t])=>new Option(t,v)))}
+let bag=[];
+function okCiz(){
+ const M=$('main'),g=$('#oklar g'),r0=M.getBoundingClientRect(),dar=matchMedia('(max-width:620px)').matches,no={};
+ g.innerHTML=bag.map(([a,b])=>{const A=rows.get(a),B=rows.get(b);if(!A||!B||A.hidden||B.hidden)return'';
+  const n=bag.filter(z=>z[0]===a).length,k=no[a]=(no[a]??-1)+1;
+  const uc=L=>{const r=L.getBoundingClientRect(),sag=!dar&&!!L.closest('#m');return{x:(sag?r.right:r.left)-r0.left,y:r.top-r0.top+17,d:sag?1:-1}};
+  const p=uc(A),q=uc(B);p.y+=(k-(n-1)/2)*8;
+  const c=p.d===q.d?(dar?16+(k%3)*8:20+(k%3)*13):26;
+  return`<path d="M${p.x} ${p.y}C${p.x+p.d*c} ${p.y} ${q.x+q.d*c} ${q.y} ${q.x} ${q.y}" marker-end="url(#uc)"/>`}).join('')}
+const ro=new ResizeObserver(okCiz);for(const e of document.querySelectorAll('main,section'))ro.observe(e);
+function koy(el,v,zorla){if((zorla||el!==document.activeElement)&&el.value!==v)el.value=v}
+function ciz(zorla){
+ if(!hazir)return;
+ const var_=new Set(items.map(x=>x.id));
+ for(const [id,li] of rows)if(!var_.has(id)){li.remove();rows.delete(id)}
+ bag=[];const ilk={};
+ for(const x of [...items].sort((a,b)=>(a.tur===b.tur?0:a.tur==='m'?-1:1)||(a.sira||0)-(b.sira||0))){if(x.dahil===false)continue;
+  const h=new Set(x.mukerrer?liste(x).filter(k=>k!==x.id&&items.some(y=>y.id===k&&y.dahil!==false)):[]),a=anahtar(x);
+  if(a){if(ilk[a])h.add(ilk[a]);else ilk[a]=x.id}
+  for(const k of h)bag.push([x.id,k])}
+ const say={};for(const x of items)if(x.dahil!==false){const a=anahtar(x);if(a)say[a]=(say[a]||0)+1}
+ for(const t of['m','i']){
+  const ul=$('#'+t+' ul');
+  const l=items.filter(x=>x.tur===t).sort((a,b)=>(a.sira||0)-(b.sira||0));
+  $('.bos',ul)?.remove();
+  l.forEach((x,k)=>{
+   let li=rows.get(x.id);if(!li)rows.set(x.id,li=satir(x.id));
+   if(ul.children[k]!==li)ul.insertBefore(li,ul.children[k]||null);
+   koy($('.ad',li),String(x.ad??''),zorla);boya(li);kucuk(li,x);koy($('.tutar',li),tut(x)==null?'':tl(tut(x)),zorla);
+   $('.dahil',li).checked=x.dahil!==false;li.classList.toggle('kapali',x.dahil===false);
+   const kac=x.dahil===false?0:say[anahtar(x)]||0,ayni=kac>1,supheli=!!x.mukerrer&&(!liste(x).length||bag.some(b=>b[0]===x.id));li.classList.toggle('muk',x.dahil!==false&&(ayni||supheli));
+   const giden=bag.filter(b=>b[0]===x.id).map(b=>items.find(y=>y.id===b[1])),gelen=bag.filter(b=>b[1]===x.id).map(b=>items.find(y=>y.id===b[0]));
+   li.classList.toggle('hedef',gelen.length>0);eslesenler(li,giden);secenek(li,x);
+   $('.cift',li).textContent=x.mukerrer?'Mükerrer işaretini kaldır':'Mükerrer işaretle';
+   const n=$('.not',li),p=[];if(ayni)p.push('Mükerrer: '+kac+' kez girilmiş');else if(supheli&&x.dahil!==false)p.push('Mükerrer olabilir');if(!ayni&&gelen.length)p.push('← '+gelen.map(y=>'“'+kisa(y)+'”').join(', ')+' ile aynı iş olabilir');if(x.dahil===false)p.push('Hesap dışı');if(x.karisik)p.push('İçinde malzeme de olabilir');if(x.aciklama)p.push(String(x.aciklama));
+   n.textContent=p.join(' · ');n.hidden=!p.length;
+   const o=$('.ode',li);o.hidden=x.dahil===false;o.title=x.odendi?'Ödendi (geri almak için basın)':'Ödenmedi (ödendi yapmak için basın)';o.setAttribute('aria-pressed',!!x.odendi);o.setAttribute('aria-label',x.ad+': ödendi');
+   $('.tasi',li).textContent=t==='m'?'İşçiliğe taşı':'Malzemeye taşı';
+   $('.isaret',li).textContent=x.karisik?'Malzeme notunu kaldır':'“Malzeme de olabilir” notu';
+   $('.isaret',li).hidden=t==='m'&&!x.karisik});
+  if(!l.length){const b=document.createElement('li');b.className='bos';b.textContent='Henüz kalem yok. Yukarıdan ekleyin.';ul.append(b)}
+ }
+ for(const [id,v] of taslak){const li=rows.get(id);if(li)duzAc(li,v)}taslak=[];
+ $('main').classList.toggle('okvar',bag.length>0);suz();
+ for(const t in IND){const v=IND[t].v,k=$('#'+t+' .ind');$('.iacik',k).checked=!!v.acik;$('.iaz',k).disabled=!(+v.tutar>0);koy($('.itutar',k),tl(+v.tutar||0),zorla)}
+ const m=topla('m')-dus('m'),i=topla('i')-dus('i');
+ $('#genel').textContent=tl(m+i)+' TL';
+ const om=odenmis('m',m),oi=odenmis('i',i),od=om+oi;
+ $('#odenen').textContent=tl(od)+' TL';$('#kalan').textContent=tl(m+i-od)+' TL';payCiz(m+i,od);$('#cubuk i').style.width=(m+i>0?Math.max(0,od/(m+i)*100):0)+'%';
+ const f=items.filter(x=>x.dahil!==false&&tut(x)==null).length;
+ $('#ozet').textContent=f?f+' kalemin fiyatı henüz girilmedi':'';
+}
+
+for(const t of['m','i']){const f=$('#'+t+' form');f.onsubmit=async e=>{e.preventDefault();
+ const a=$('.yad',f),b=$('.ytutar',f),h=$('.hata',f),v=oku(b.value),ad=a.value.trim();
+ h.textContent=!hazir?'Kayıtlar yüklenmeden ekleme yapılamaz.':!ad?'Kalemin adını yazın.':Number.isNaN(v)?'Tutarı 15.000 veya 15 bin gibi yazın.':'';
+ h.hidden=!h.textContent;if(!h.hidden)return;
+ const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ if(await yaz('kalemler/'+id,()=>db.doc('kalemler/'+id).set({tur:t,ad,tutar:v,sira:sonSira(t),dahil:true,karisik:false}))){a.value=b.value='';a.focus();if(!uyar({ad}))temizle()}}}
+$('#ara').oninput=suz;$('#ara').onkeydown=e=>{if(e.key==='Escape')temizle()};$('#arasil').onclick=()=>{temizle();$('#ara').focus()};
+// Art arda basışlar tek kayıtta birleşir; bu sırada gelen eski kayıtlar ekrandaki tutarı bozmaz
+for(const t in IND){const D=IND[t],k=$('#'+t+' .ind'),kutu=$('.itutar',k);
+ const degistir=o=>{if(!hazir){ciz(true);return}D.v={...D.v,...o};D.bekle=true;ciz();clearTimeout(D.say);D.say=setTimeout(async()=>{
+  const v={acik:!!D.v.acik,tutar:+D.v.tutar||0},tamam=await yaz(D.yol,()=>db.doc(D.yol).set(v));
+  if(v.acik!==!!D.v.acik||v.tutar!==(+D.v.tutar||0))return;D.bekle=false;if(!tamam&&D.kayit){D.v={...D.kayit};ciz(true)}},350)};
+ const adim=d=>{degistir({tutar:Math.max(0,(+D.v.tutar||0)+d)});kutu.value=tl(+D.v.tutar||0)};
+ $('.iaz',k).onclick=()=>adim(-5000);$('.icok',k).onclick=()=>adim(5000);
+ $('.iacik',k).onchange=e=>degistir({acik:e.target.checked});
+ kutu.onkeydown=e=>{if(e.key==='Enter')kutu.blur()};
+ kutu.onchange=()=>{const v=oku(kutu.value);if(Number.isNaN(v)){mesaj('Tutarı 15.000 veya 15 bin gibi yazın.');kutu.value=tl(+D.v.tutar||0)}else{kutu.value=tl(v||0);degistir({tutar:v||0})}}}
+$('#geri button').onclick=async()=>{const s=silinen;if(s&&await yaz(s.yol,()=>db.doc(s.yol).set(s.veri)))$('#geri').hidden=true};
+$('#kopya').onclick=async e=>{if(!hazir)return;const d=e.currentTarget;
+ const M=gorunen('m'),I=gorunen('i'),q=$('#ara').value.trim(),top=M.top+I.top,ode=M.ode+I.ode;
+ const b=(g,ad,i)=>ad+'\n'+g.l.map(x=>'- '+x.ad+': '+(tut(x)==null?'fiyat yok':tl(tut(x))+' TL')+(x.odendi?' (ödendi)':'')).join('\n')+(g.ind?'\n- '+i+': -'+tl(g.ind)+' TL':'')+'\nToplam: '+tl(g.top)+' TL';
+ const bol=[[M,'MALZEME',IND.m.ad],[I,'İŞÇİLİK',IND.i.ad]].filter(([g])=>!q||g.l.length).map(([g,ad,i])=>b(g,ad,i)).join('\n\n');
+ try{await navigator.clipboard.writeText((q?'Filtre: '+q+'\n\n':'')+bol+'\n\n'+(q?'TOPLAM: ':'GENEL TOPLAM: ')+tl(top)+' TL\nÖdenen: '+tl(ode)+' TL\nKalan: '+tl(top-ode)+' TL'+(q||!kisiler.length?'':'\n\nTOPLANAN PARA\n'+[...krow.values()].map(e=>'- '+$('.ka',e).value+': '+$('.kv',e).value+' TL verdi, kalan: '+$('.kk',e).textContent).join('\n')+'\nDaha toplanacak: '+$('#payb').textContent));d.textContent='Kopyalandı'}catch{d.textContent='Kopyalanamadı'}
+ setTimeout(()=>d.textContent='Listeyi kopyala',2000)};
+
+// Yeni sürüm gelirse yarım kalan ekleme formunu koru
+const alan=['ara','m-ad','m-tutar','i-ad','i-tutar'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({...Object.fromEntries(alan.map(a=>[a,document.getElementById(a).value])),duz:[...rows].filter(([,li])=>li.classList.contains('duzen')).map(([id,li])=>[id,duzOku($('.duz',li))])}));
+const don=d=>{alan.forEach(a=>{if(d?.[a])document.getElementById(a).value=d[a]});taslak=d?.duz||[];if(hazir)ciz()};
+hot?.ready?hot.ready(don):don(hot?.data);
+
+(async()=>{
+ const bekle=setTimeout(()=>{if(!hazir)mesaj('Kayıtlar gecikiyor. Claude hesabınızla giriş yaptığınızdan emin olun.')},10000);
+ try{db=await window.claude?.use('db')}catch{}
+ if(!db){clearTimeout(bekle);mesaj('Kayıtlara ulaşılamadı. Sayfayı Claude hesabınızla giriş yaparak açın.');return}
+ const hata=()=>{clearTimeout(bekle);mesaj('Kayıtlar okunamadı. Sayfayı yenileyip tekrar deneyin.')};
+ db.collection('kalemler').onSnapshot(s=>{
+  if(!hazir&&!s.docs.length&&s.metadata?.fromCache)return;
+  clearTimeout(bekle);if(!hazir)mesaj('');hazir=true;
+  items=s.docs.map(d=>({...d.data(),id:d.id}));ciz()},hata);
+ db.collection('katki').onSnapshot(s=>{kisiler=s.docs.map(d=>({...d.data(),id:d.id}));ciz()},hata);
+ for(const t in IND){const D=IND[t];db.doc(D.yol).onSnapshot(s=>{if(s.exists){D.kayit={...s.data()};if(!D.bekle){D.v={...D.kayit};ciz()}}},hata)}
+})();
+}
+</script>
+</body></html>

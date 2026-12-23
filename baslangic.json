@@ -1,0 +1,356 @@
+{
+ "kayitlar": {
+  "kalemler/i1": {
+   "ad": "Fayans işçiliği (banyo, tuvalet, mutfak, koridor) (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     19.61,
+     23.41,
+     69.13,
+     11.98
+    ],
+    "sayfa": 1,
+    "tutar": 70000
+   },
+   "karisik": false,
+   "sira": 1,
+   "tur": "i",
+   "tutar": 70000
+  },
+  "kalemler/i10": {
+   "ad": "Balkon fayansı (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     5.87,
+     28.06,
+     83.85,
+     4.76
+    ],
+    "sayfa": 2,
+    "tutar": 5000
+   },
+   "karisik": false,
+   "sira": 10,
+   "tur": "i",
+   "tutar": 5000
+  },
+  "kalemler/i11": {
+   "ad": "Koridordaki borunun gömülmesi (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     6.21,
+     48.3,
+     84.54,
+     8.88
+    ],
+    "sayfa": 2,
+    "tutar": 5000
+   },
+   "karisik": false,
+   "sira": 11,
+   "tur": "i",
+   "tutar": 5000
+  },
+  "kalemler/i12": {
+   "ad": "Tuvalet tabanı kırımı (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     5.87,
+     58.01,
+     83.85,
+     5.58
+    ],
+    "sayfa": 2,
+    "tutar": 5000
+   },
+   "karisik": false,
+   "sira": 12,
+   "tur": "i",
+   "tutar": 5000
+  },
+  "kalemler/i2": {
+   "ad": "Sıcak ve soğuk su tesisatı (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     19.61,
+     9.23,
+     63.99,
+     14.29
+    ],
+    "sayfa": 1,
+    "tutar": 40000
+   },
+   "karisik": false,
+   "sira": 2,
+   "tur": "i",
+   "tutar": 40000
+  },
+  "kalemler/i4": {
+   "ad": "Klozet, musluk, batarya, duşakabin montajı (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     16.88,
+     36.48,
+     69.94,
+     11.21
+    ],
+    "sayfa": 1,
+    "tutar": 15000
+   },
+   "karisik": false,
+   "sira": 4,
+   "tur": "i",
+   "tutar": 15000
+  },
+  "kalemler/i5": {
+   "ad": "Boya işçiliği (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     17.36,
+     48.57,
+     55.79,
+     8.79
+    ],
+    "sayfa": 1,
+    "tutar": 15000
+   },
+   "karisik": false,
+   "sira": 5,
+   "tur": "i",
+   "tutar": 15000
+  },
+  "kalemler/i6": {
+   "ad": "Kombi taşınması (doğal gaz işi) (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     6.07,
+     20.97,
+     83.64,
+     8.16
+    ],
+    "sayfa": 2,
+    "tutar": 15000
+   },
+   "karisik": false,
+   "sira": 6,
+   "tur": "i",
+   "tutar": 15000
+  },
+  "kalemler/i7": {
+   "ad": "Balkon kırım, alçı (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     5.87,
+     34.22,
+     83.16,
+     5.34
+    ],
+    "sayfa": 2,
+    "tutar": 15000
+   },
+   "karisik": false,
+   "sira": 7,
+   "tur": "i",
+   "tutar": 15000
+  },
+  "kalemler/i8": {
+   "ad": "Banyo ve tuvalet tavanı, kartonpiyer (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     15.76,
+     59.34,
+     82.64,
+     12.53
+    ],
+    "sayfa": 1,
+    "tutar": 10000
+   },
+   "karisik": false,
+   "sira": 8,
+   "tur": "i",
+   "tutar": 10000
+  },
+  "kalemler/i9": {
+   "ad": "Elektrik işi (malzemeli) (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     5.18,
+     40.78,
+     84.54,
+     5.15
+    ],
+    "sayfa": 2,
+    "tutar": 10000
+   },
+   "karisik": false,
+   "sira": 9,
+   "tur": "i",
+   "tutar": 10000
+  },
+  "kalemler/kmxzx5daqogrz": {
+   "aciklama": "",
+   "ad": "Nakliye (eşya)",
+   "dahil": true,
+   "karisik": false,
+   "sira": 8,
+   "tur": "m",
+   "tutar": 25000
+  },
+  "kalemler/kmxzz8o23f4p6": {
+   "ad": "Fayans malzemelerinin nakliye",
+   "dahil": true,
+   "karisik": false,
+   "odendi": true,
+   "sira": 9,
+   "tur": "m",
+   "tutar": 1800
+  },
+  "kalemler/kmxzzalq1t2js": {
+   "ad": "Fayansların eve taşınma hamal ücreti (2 işçi)",
+   "dahil": true,
+   "karisik": false,
+   "odendi": true,
+   "sira": 10,
+   "tur": "m",
+   "tutar": 5000
+  },
+  "kalemler/kmxzzc4x4xk1x": {
+   "ad": "fayans köşe bendi (bauhose)",
+   "dahil": true,
+   "karisik": false,
+   "sira": 11,
+   "tur": "m",
+   "tutar": 482
+  },
+  "kalemler/m1": {
+   "aciklama": "",
+   "ad": "Mutfak dolabı, mermer (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "ciz": [
+     42.4,
+     7.2,
+     12.8
+    ],
+    "kutu": [
+     18.01,
+     2.2,
+     63.18,
+     7.03
+    ],
+    "sayfa": 1,
+    "tutar": 115000
+   },
+   "karisik": false,
+   "sira": 1,
+   "tur": "m",
+   "tutar": 155000
+  },
+  "kalemler/m2": {
+   "ad": "Fayans malzemeleri, banyo ve tuvalet dolapları, 2 klozet takımı, 4 musluk, banyo duş başlığı takımı",
+   "dahil": true,
+   "karisik": false,
+   "odendi": true,
+   "sira": 2,
+   "tur": "m",
+   "tutar": 118000
+  },
+  "kalemler/m3": {
+   "aciklama": "",
+   "ad": "Cam balkon + PVC",
+   "dahil": true,
+   "karisik": false,
+   "odendi": true,
+   "sira": 3,
+   "tur": "m",
+   "tutar": 90000
+  },
+  "kalemler/m4": {
+   "ad": "Duşakabin (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     5.87,
+     64.17,
+     87.3,
+     5.73
+    ],
+    "sayfa": 2,
+    "tutar": 15000
+   },
+   "karisik": false,
+   "sira": 4,
+   "tur": "m",
+   "tutar": 15000
+  },
+  "kalemler/m5": {
+   "ad": "Kum, çimento, alçı, duş gideri (mesut usta)",
+   "dahil": true,
+   "defter": {
+    "kutu": [
+     5.18,
+     71.75,
+     84.54,
+     9.56
+    ],
+    "sayfa": 2,
+    "tutar": 10000
+   },
+   "karisik": false,
+   "sira": 5,
+   "tur": "m",
+   "tutar": 10000
+  },
+  "kalemler/m6": {
+   "ad": "Havlupan (bouhose)",
+   "dahil": true,
+   "karisik": false,
+   "odendi": true,
+   "sira": 6,
+   "tur": "m",
+   "tutar": 3400
+  },
+  "kalemler/m7": {
+   "ad": "Boya malzemesi",
+   "dahil": true,
+   "karisik": false,
+   "sira": 7,
+   "tur": "m",
+   "tutar": 15000
+  },
+  "katki/p1": {
+   "ad": "Nermin",
+   "sira": 1,
+   "verilen": 100000
+  },
+  "katki/p2": {
+   "ad": "Berrin",
+   "sira": 2,
+   "verilen": 100000
+  },
+  "katki/p3": {
+   "ad": "Nesrin",
+   "sira": 3,
+   "verilen": 100000
+  },
+  "ayar/indirim": {
+   "acik": true,
+   "tutar": 30000
+  },
+  "ayar/indirimMalzeme": {
+   "acik": true,
+   "tutar": 10000
+  }
+ }
+}

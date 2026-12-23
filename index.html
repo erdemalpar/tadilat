@@ -46,7 +46,7 @@ body>header :focus-visible{outline-color:#ffcb3d}
 <div id="odeme"><p><span>Ödenen</span><b id="odenen">…</b></p><p><span>Kalan</span><b id="kalan">…</b></p><div id="cubuk"><i></i></div></div>
 <button id="kopya">Listeyi kopyala</button></div></header>
 <p id="durum" role="status">Kalemler yükleniyor…</p>
-<script src="yerel.js"></script>
+<script src="yerel.js?v=2"></script>
 <style>
 main{padding:10px 8px 90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px;align-items:start}
 .bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;padding:12px 14px;border-radius:10px;background:var(--blue);color:#fff}
@@ -182,7 +182,7 @@ main.okvar{column-gap:46px}
 <svg id="oklar" aria-hidden="true"><defs><marker id="uc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><g></g></svg>
 </main>
 <style>#yedek{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 8px 90px;font-size:14px;color:var(--soft)}#yedek button{border:1px solid var(--soft);color:var(--ink)}main{padding-bottom:20px!important}</style>
-<footer id="yedek" hidden><button id="yedekal">Yedek al</button><button id="yedekyukle">Yedek yükle</button><input id="yedekdosya" type="file" accept=".json,application/json" hidden><span>Kayıtlar yalnızca bu tarayıcıda durur.</span><b id="yedekdurum" role="status"></b></footer>
+<footer id="yedek" hidden><button id="guncelle" hidden>Yeni liste var, yükle</button><button id="yedekal">Yedek al</button><button id="yedekyukle">Yedek yükle</button><input id="yedekdosya" type="file" accept=".json,application/json" hidden><span>Kayıtlar yalnızca bu tarayıcıda durur.</span><b id="yedekdurum" role="status"></b></footer>
 <dialog id="defter" aria-labelledby="dad"><header><div><h2 id="dad"></h2><p id="dtut"></p></div><button aria-label="Kapat" title="Kapat">×</button></header><div id="dsar"><div id="dres"><img alt="Mesut ustanın defter sayfası"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg></div></div></dialog>
 <div id="geri" hidden><span></span><button>Geri al</button></div>
 <script>

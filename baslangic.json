@@ -346,11 +346,11 @@
   },
   "ayar/indirim": {
    "acik": true,
-   "tutar": 30000
+   "tutar": 35000
   },
   "ayar/indirimMalzeme": {
    "acik": true,
-   "tutar": 10000
+   "tutar": 0
   }
  }
 }

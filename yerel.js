@@ -27,13 +27,22 @@ if (!window.claude?.use) {
       }),
     }),
   };
-  // Bu tarayıcıda hiç kayıt yoksa depodaki başlangıç verisiyle açılır
+  // Listenin izi: bu tarayıcıda değişiklik yapılıp yapılmadığını anlamak için
+  const duz = v => v && typeof v === 'object' && !Array.isArray(v) ? '{' + Object.keys(v).sort().map(k => k + ':' + duz(v[k])).join() + '}' : JSON.stringify(v);
+  const iz = v => { let h = 5381; for (const c of duz(v)) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h; };
+  const ILK_IZ = 724004035; // iz kaydı tutulmadan önce yayımlanan ilk liste
+  let yeniListe = null;
+  const listeYukle = k => yaz({ kayitlar: k, fotolar: {}, temel: iz(k) });
+  // Liste bu tarayıcıda değiştirilmediyse depodaki son hali gelir; değiştirildiyse korunur ve yenisi düğmeyle sunulur
   const ilkVeri = (async () => {
-    if (localStorage.getItem(ANAHTAR)) return;
     try {
-      const y = await fetch('baslangic.json'); if (!y.ok) return;
-      const v = await y.json(); if (v?.kayitlar && !localStorage.getItem(ANAHTAR)) yaz({ kayitlar: v.kayitlar, fotolar: {} });
-    } catch { /* başlangıç verisi olmadan boş açılır */ }
+      const y = await fetch('baslangic.json', { cache: 'no-cache' }); if (!y.ok) return;
+      const k = (await y.json())?.kayitlar; if (!k) return;
+      if (!localStorage.getItem(ANAHTAR)) return listeYukle(k);
+      const v = oku(), temel = v.temel ?? ILK_IZ;
+      if (iz(k) === temel || iz(k) === iz(v.kayitlar)) return;
+      if (iz(v.kayitlar) === temel) listeYukle(k); else yeniListe = k;
+    } catch { /* bağlantı yoksa bu tarayıcıdaki kayıtlarla açılır */ }
   })();
   window.claude = { use: async ad => { if (ad !== 'db') return null; try { await ilkVeri; } catch { return null; } return db; } };
   window.defterFoto = n => { const f = oku().fotolar?.['defter' + n]; return typeof f === 'string' && f.startsWith('data:image/') ? f : 'defter' + n + '.jpg'; };
@@ -41,6 +50,12 @@ if (!window.claude?.use) {
   addEventListener('DOMContentLoaded', () => {
     const kutu = document.getElementById('yedek'), durum = document.getElementById('yedekdurum'), dosya = document.getElementById('yedekdosya');
     kutu.hidden = false;
+    const guncel = document.getElementById('guncelle');
+    ilkVeri.then(() => { guncel.hidden = !yeniListe; });
+    guncel.onclick = () => {
+      if (!confirm('Bu tarayıcıda yaptığınız değişiklikler silinip yayımlanan son liste yüklenecek. Devam edilsin mi?')) return;
+      listeYukle(yeniListe); yeniListe = null; guncel.hidden = true; durum.textContent = 'Son liste yüklendi.';
+    };
     document.getElementById('yedekal').onclick = () => {
       const a = document.createElement('a'), t = new Date(), iki = n => String(n).padStart(2, '0');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(oku())], { type: 'application/json' }));
@@ -55,7 +70,7 @@ if (!window.claude?.use) {
         const uygun = v && v.kayitlar && typeof v.kayitlar === 'object' && Object.entries(v.kayitlar).every(([y, d]) => /^(kalemler|katki|ayar)\/[\w-]+$/.test(y) && d && typeof d === 'object');
         if (!uygun) throw 0;
         if (Object.keys(oku().kayitlar).length && !confirm('Bu tarayıcıdaki kayıtların yerine yedektekiler geçecek. Devam edilsin mi?')) return;
-        yaz({ kayitlar: v.kayitlar, fotolar: v.fotolar && typeof v.fotolar === 'object' ? v.fotolar : {} });
+        yaz({ kayitlar: v.kayitlar, fotolar: v.fotolar && typeof v.fotolar === 'object' ? v.fotolar : {}, temel: v.temel });
         durum.textContent = 'Yedek yüklendi.';
       } catch { durum.textContent = 'Bu dosya yüklenemedi. Uygulamadan alınmış bir yedek seçin.'; }
     };
